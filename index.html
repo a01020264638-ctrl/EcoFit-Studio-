@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>EcoFit Studio – 지속가능 패션</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Noto Sans KR', sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    /* 메인 화면 */
+    .main {
+        height: 100vh;
+        background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: white;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .main h1 {
+        font-size: 50px;
+        margin-bottom: 20px;
+    }
+    .main p {
+        font-size: 22px;
+    }
+
+    section {
+        padding: 80px 20px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    h2 {
+        font-size: 34px;
+        margin-bottom: 25px;
+        color: #2c5e3f;
+    }
+
+    /* Eco Style Finder */
+    .finder-select {
+        padding: 10px;
+        font-size: 18px;
+    }
+    .result-box {
+        margin-top: 20px;
+        padding: 20px;
+        background: #e6f4ea;
+        border-radius: 12px;
+    }
+
+    /* 업사이클 */
+    .upcycle-img {
+        width: 60%;
+        border-radius: 12px;
+        margin-top: 15px;
+    }
+
+    /* 소재 등급표 */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    table, th, td {
+        border: 1px solid #bbb;
+    }
+    th, td {
+        padding: 12px;
+        text-align: center;
+    }
+    .eco-good { color: green; }
+    .eco-mid { color: orange; }
+    .eco-bad { color: red; }
+
+    /* 탄소발자국 */
+    #carbonGraph {
+        width: 100%;
+        height: 250px;
+        background: #dff2e1;
+        margin-top: 20px;
+        border-radius: 12px;
+    }
+
+    /* 지도 */
+    #map {
+        width: 100%;
+        height: 300px;
+        background: #eee;
+        border-radius: 12px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        background: #2c5e3f;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 1. 메인 화면 -->
+<div class="main" id="home">
+    <h1>Fashion Meets Nature</h1>
+    <p>지속가능 패션을 시작할 시간</p>
+    <a href="#finder" style="margin-top:40px; font-size:20px; color:white;">▼ 아래로 스크롤</a>
+</div>
+
+<!-- 2. Eco Style Finder -->
+<section id="finder">
+    <h2>Eco Style Finder</h2>
+    <p>착용할 옷을 선택하면 친환경 코디를 추천해드려요!</p>
+
+    <select id="clothSelect" class="finder-select">
+        <option value="">옷 종류 선택</option>
+        <option value="white">화이트 셔츠</option>
+        <option value="jean">청바지</option>
+        <option value="hood">후드티</option>
+    </select>
+
+    <div id="result" class="result-box" style="display:none;"></div>
+</section>
+
+<!-- 3. Upcycle DIY Zone -->
+<section id="upcycle">
+    <h2>Upcycle DIY Zone</h2>
+    <p>오래된 옷도 새로운 패션 아이템이 될 수 있어요.</p>
+
+    <img src="https://images.unsplash.com/photo-1585386959984-a4155228f9c7?auto=format&fit=crop&w=1350&q=80"
+         class="upcycle-img">
+    <p><b>설명:</b> 오래된 청바지를 컷팅해 에코백으로 리폼한 과정입니다.</p>
+</section>
+
+<!-- 4. 소재 환경 등급표 -->
+<section id="material">
+    <h2>소재 환경 등급표</h2>
+    <p>옷을 구성하는 소재의 환경 영향을 확인해보세요.</p>
+
+    <table>
+        <tr>
+            <th>소재</th>
+            <th>탄소배출량</th>
+            <th>물 사용량</th>
+            <th>생분해성</th>
+        </tr>
+        <tr>
+            <td>리사이클 폴리</td>
+            <td class="eco-good">● 낮음</td>
+            <td class="eco-mid">● 중간</td>
+            <td class="eco-mid">● 보통</td>
+        </tr>
+        <tr>
+            <td>코튼(면)</td>
+            <td class="eco-mid">● 중간</td>
+            <td class="eco-bad">● 많음</td>
+            <td class="eco-good">● 우수</td>
+        </tr>
+    </table>
+
+    <p style="margin-top:15px;">
+        리사이클 폴리는 새처럼 가볍게, 코튼은 자연처럼 편안하게 🌿
+    </p>
+</section>
+
+<!-- 5. 탄소발자국 계산기 -->
+<section id="carbon">
+    <h2>탄소발자국 계산기</h2>
+    <p>한 달 동안 구매한 옷 개수를 입력하세요.</p>
+
+    <input id="clothCount" type="number" min="0" placeholder="예: 5 개" style="padding:10px;">
+    <button class="btn" onclick="calcCarbon()">계산하기</button>
+
+    <div id="carbonGraph"></div>
+    <p id="carbonTip" style="margin-top:15px; font-weight:bold;"></p>
+</section>
+
+<!-- 6. 의류 기부·수거 포인트 -->
+<section id="map-section">
+    <h2>의류 기부·수거 포인트</h2>
+    <p>내 위치 기반으로 가장 가까운 수거함을 알려드립니다.</p>
+
+    <button class="btn" onclick="findLocation()">내 집에서 가장 가까운 수거함 찾기</button>
+
+    <div id="map"></div>
+</section>
+
+<script>
+/* Eco Style Finder */
+document.getElementById('clothSelect').addEventListener('change', function () {
+    const value = this.value;
+    const box = document.getElementById('result');
+    let text = "";
+
+    if (value === "white") text = "화이트 셔츠 하나로도 자연을 지키는 스타일 만들기 🌿";
+    if (value === "jean") text = "청바지에는 리사이클 코튼 재킷을 매치해 친환경 룩 완성!";
+    if (value === "hood") text = "후드티는 업사이클링 가방과 함께 매치하면 좋아요!";
+
+    box.style.display = "block";
+    box.innerHTML = text;
+});
+
+/* 탄소발자국 계산기 */
+function calcCarbon() {
+    const count = Number(document.getElementById('clothCount').value);
+    const graph = document.getElementById('carbonGraph');
+    const tip = document.getElementById('carbonTip');
+
+    graph.innerHTML = ""; // 초기화
+
+    let width = Math.min(count * 20, 100); // 그래프 크기
+    graph.innerHTML = `<div style="height:100%; width:${width}%; background:#2c5e3f; border-radius:12px;"></div>`;
+
+    if (count === 0) tip.innerText = "이번 달은 아주 친환경적인 소비였어요! 🌎";
+    else if (count <= 3) tip.innerText = "좋아요! 필요한 것만 구매하는 습관이 지속가능 패션의 첫걸음입니다.";
+    else tip.innerText = "옷 구매 횟수를 줄이고 업사이클을 시도해보면 어떨까요? 🌱";
+}
+
+/* 위치 기반 수거함 찾기 */
+function findLocation() {
+    const mapDiv = document.getElementById('map');
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function (pos) {
+                mapDiv.innerHTML = `
+                    <p>📍 현재 위치를 기준으로 가장 가까운 수거함을 탐색 중...</p>
+                    <p>(예시 기능: 실제 지도 API 연동 가능)</p>
+                `;
+            },
+            function () {
+                mapDiv.innerHTML = "위치 정보를 가져올 수 없습니다.";
+            }
+        );
+    } else {
+        mapDiv.innerHTML = "이 브라우저는 위치 기반 기능을 지원하지 않습니다.";
+    }
+}
+</script>
+
+</body>
+</html>
